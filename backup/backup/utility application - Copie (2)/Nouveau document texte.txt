@@ -1,0 +1,6 @@
+My second idea is : Secure password generator and manager. This application can help user make a password then save it under a chosen title. I think this Is a very good app as I myself has big issues remembering all the passwords I have.
+
+
+1st feature is : generate, save and copy password 
+2nd feature is : search, Instead of scrolling through tens of passwords to find the right one, the user can search for the password he wants with the title he put on that password (or with category).
+3rd feature is : Password Expiry Alerts : A notification for users when a saved password have not being updated for a certain period of time. 

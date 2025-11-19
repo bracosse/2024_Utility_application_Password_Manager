@@ -1,0 +1,68 @@
+# search_module.py
+
+import sqlite3
+import pyperclip  # Import pyperclip to copy to clipboard
+
+# Function to search for passwords by title or category
+def search_passwords():
+    # Prompt user to choose between 'title' or 'category' and clean the input
+    search_type = input("Do you want to search by title or category? (Enter 1 for 'title' or 2 'category'): ").strip().lower()
+
+    # Debugging: print what the user entered
+    print(f"User entered: '{search_type}'")  # This will show the input the user entered
+
+    # Check if the input matches 'title' or 'category'
+    if search_type == '1':
+        search_query = input("Enter the title to search for: ").strip()
+        conn = sqlite3.connect('passwords.db')
+        c = conn.cursor()
+        c.execute('SELECT title, password, category FROM passwords WHERE title LIKE ?', ('%' + search_query + '%',))
+        results = c.fetchall()
+        conn.close()
+        
+        if results:
+            print("Search Results:")
+            for title, password, category in results:
+                print(f"Title: {title}, Password: {password}, Category: {category or 'None'}")
+            copy_option = input("Do you want to copy any password to clipboard? (y/n): ").strip().lower()
+            if copy_option == 'y':
+                title_to_copy = input("Enter the title of the password to copy: ").strip()
+                # Find the password for the selected title
+                for title, password, category in results:
+                    if title_to_copy == title:
+                        pyperclip.copy(password)
+                        print(f"Password for '{title}' copied to clipboard.")
+                        break
+                else:
+                    print(f"No password found with the title '{title_to_copy}'.")
+        else:
+            print(f"No passwords found for title '{search_query}'.")
+
+    elif search_type == '2':
+        search_query = input("Enter the category to search for: ").strip()
+        conn = sqlite3.connect('passwords.db')
+        c = conn.cursor()
+        c.execute('SELECT title, password, category FROM passwords WHERE category LIKE ?', ('%' + search_query + '%',))
+        results = c.fetchall()
+        conn.close()
+        
+        if results:
+            print("Search Results:")
+            for title, password, category in results:
+                print(f"Title: {title}, Password: {password}, Category: {category or 'None'}")
+            copy_option = input("Do you want to copy any password to clipboard? (y/n): ").strip().lower()
+            if copy_option == 'y':
+                title_to_copy = input("Enter the title of the password to copy: ").strip()
+                # Find the password for the selected title
+                for title, password, category in results:
+                    if title_to_copy == title:
+                        pyperclip.copy(password)
+                        print(f"Password for '{title}' copied to clipboard.")
+                        break
+                else:
+                    print(f"No password found with the title '{title_to_copy}'.")
+        else:
+            print(f"No passwords found for category '{search_query}'.")
+
+    else:
+        print("Invalid option. Please enter 'title' or 'category'.")
